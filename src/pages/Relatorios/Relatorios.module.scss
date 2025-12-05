@@ -1,0 +1,136 @@
+/* Container principal */
+.container {
+  width: min(1100px, 95%);
+  margin: 20px auto;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+h1 {
+  font-size: 28px;
+  color: #0b5ed7;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Botão exportar */
+.exportButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #1f6feb, #4f9dff);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+
+  // &:hover {
+  //   transform: translateY(-2px);
+  //   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  //   background: linear-gradient(90deg, #1a5edb, #3f85ff);
+  // }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Boxes */
+.box {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  margin-bottom: 35px;
+
+  h2 {
+    font-size: 22px;
+    color: #0b5ed7;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+/* Tabelas */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-top: 10px;
+
+  thead {
+    background: #0b5ed7;
+    color: white;
+
+    th {
+      padding: 12px;
+      font-weight: 600;
+      text-align: left;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #ececec;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #f5f7ff;
+      }
+    }
+
+    td {
+      padding: 10px;
+      color: #333;
+    }
+  }
+}
+
+/* Mensagem de tabela vazia */
+.empty {
+  text-align: center;
+  font-size: 16px;
+  padding: 20px 0;
+  color: #777;
+}
+
+/* Responsividade simples */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  .box {
+    padding: 15px;
+
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .exportButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table {
+    font-size: 14px;
+
+    th,
+    td {
+      padding: 8px;
+    }
+  }
+}

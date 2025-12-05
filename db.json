@@ -1,0 +1,31 @@
+{
+  "inbound": [
+    {
+      "id": "0815",
+      "codigo": "CX-0004",
+      "descricao": "Camiseta Adidas Preta",
+      "transportadora": "Correios",
+      "nf": "88912",
+      "quantidade": "1",
+      "responsavel": "João",
+      "status": "Finalizado",
+      "data": "2025-12-04"
+    }
+  ],
+  "inventario": [
+    {
+      "id": "0815",
+      "codigo": "CX-0004",
+      "descricao": "Camiseta Adidas Preta",
+      "transportadora": "Correios",
+      "nf": "88912",
+      "quantidade": "1",
+      "responsavel": "João",
+      "status": "Finalizado",
+      "data": "2025-12-04",
+      "origem": "Inbound",
+      "dataEntrada": "2025-12-04"
+    }
+  ],
+  "expedicao": []
+}

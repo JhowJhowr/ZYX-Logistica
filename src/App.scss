@@ -1,0 +1,68 @@
+@import "./index.css"; // se quiser compor com estilos básicos
+
+$app-bg: #f4f6fb;
+$card-bg: #ffffff;
+$accent: #0b5ed7;
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  background: $app-bg;
+  color: #222;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: min(1100px, 95%);
+  margin: 28px auto;
+  flex: 1;
+}
+
+/* botões padrão */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: $accent;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: $accent;
+  border: 1px solid rgba(11, 94, 215, 0.12);
+  font-weight: 600;
+}
+
+/* tabelas simples */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $card-bg;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.table th,
+.table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.table thead {
+  background: #fbfcff;
+  font-weight: 700;
+}

@@ -1,0 +1,241 @@
+.container {
+  padding: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------------- HEADER ---------------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+
+.search {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 320px;
+  transition: 0.2s;
+
+  &:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+}
+
+/* ---------------- FILTERS ---------------- */
+.filters {
+  display: flex;
+  gap: 12px;
+
+  select,
+  input[type="date"] {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    transition: 0.2s;
+    cursor: pointer;
+
+    &:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+  }
+}
+
+/* ---------------- FORM ---------------- */
+.form {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+
+  input,
+  select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: 0.2s;
+
+    &:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+  }
+}
+
+.btnSave {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    background: #005fcc;
+  }
+}
+
+/* ---------------- TABLE ---------------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  th {
+    background: #f3f4f6;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  td {
+    padding: 12px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  tbody tr:hover {
+    background: #f9fafb;
+  }
+}
+
+.center {
+  text-align: center;
+}
+
+/* ---------------- BUTTONS TABLE ---------------- */
+.btnEdit {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ffc107;
+  border: none;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: 0.2s;
+
+  &:hover {
+    background: #e0a800;
+  }
+}
+
+.btnFinish {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #28a745;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.2s;
+
+  &:hover {
+    background: #1f7e32;
+  }
+}
+
+/* ---------------- STATUS COLORS ---------------- */
+.status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.em_conferência {
+  background: #007bff;
+}
+
+.recebido_parcialmente {
+  background: #ffc107;
+  color: #000;
+}
+
+.divergência {
+  background: #dc3545;
+}
+
+.finalizado {
+  background: #28a745;
+}
+
+/* ---------------- EMPTY STATE ---------------- */
+.emptyWrapper {
+  margin-top: 20px;
+  padding: 60px 0;
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emptyIcon {
+  width: 80px;
+  height: 80px;
+  opacity: 0.25;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.emptyText {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #666;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+}
