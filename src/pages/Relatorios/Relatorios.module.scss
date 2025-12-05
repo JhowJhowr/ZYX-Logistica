@@ -33,11 +33,11 @@ p {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   margin-bottom: 20px;
 
-  // &:hover {
-  //   transform: translateY(-2px);
-  //   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-  //   background: linear-gradient(90deg, #1a5edb, #3f85ff);
-  // }
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(90deg, #1a5edb, #3f85ff);
+  }
 
   &:active {
     transform: translateY(0);

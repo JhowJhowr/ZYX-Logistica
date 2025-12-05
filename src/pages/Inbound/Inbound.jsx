@@ -7,7 +7,6 @@ export default function Inbound() {
   const [inbound, setInbound] = useState([]);
   const [search, setSearch] = useState("");
 
-  // ⭐ Filtros novos
   const [filtroStatus, setFiltroStatus] = useState("Todos");
   const [filtroData, setFiltroData] = useState("");
 
@@ -52,7 +51,6 @@ export default function Inbound() {
       });
     }
 
-    // Se finalizado → vai para inventário
     if (form.status === "Finalizado") {
       await axios.post("http://localhost:3001/inventario", {
         ...form,
@@ -74,7 +72,9 @@ export default function Inbound() {
     loadInbound();
   };
 
+  // handleEdit continua normal, permite editar qualquer item não Finalizado
   const handleEdit = (item) => {
+    if (item.status === "Finalizado") return; // só impede editar itens Finalizados
     setEditing(item.id);
     setForm(item);
   };
@@ -109,7 +109,6 @@ export default function Inbound() {
     setItemToFinalize(null);
   };
 
-  // ⭐ Filtros aplicados
   const filtered = inbound
     .filter((item) =>
       JSON.stringify(item).toLowerCase().includes(search.toLowerCase())
@@ -134,7 +133,7 @@ export default function Inbound() {
         />
       </div>
 
-      {/* ⭐ Filtros */}
+      {/* Filtros */}
       <div className={styles.filters}>
         <select
           value={filtroStatus}
@@ -154,7 +153,7 @@ export default function Inbound() {
         />
       </div>
 
-      {/* FORM */}
+      {/* Formulário */}
       <form className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.grid}>
           <input
@@ -234,7 +233,7 @@ export default function Inbound() {
         </button>
       </form>
 
-      {/* LISTA OU VAZIO */}
+      {/* Lista ou vazio */}
       {filtered.length === 0 ? (
         <div className={styles.emptyWrapper}>
           <div className={styles.emptyIcon}>
@@ -285,21 +284,26 @@ export default function Inbound() {
                 </td>
 
                 <td className={styles.center}>
-                  <button
-                    className={styles.btnEdit}
-                    onClick={() => handleEdit(item)}
-                  >
-                    Editar
-                  </button>
+                  {/* Botões só aparecem se o item não for Finalizado nem Divergência */}
+                  {item.status !== "Finalizado" &&
+                    item.status !== "Divergência" && (
+                      <button
+                        className={styles.btnEdit}
+                        onClick={() => handleEdit(item)}
+                      >
+                        Editar
+                      </button>
+                    )}
 
-                  {item.status !== "Finalizado" && (
-                    <button
-                      className={styles.btnFinish}
-                      onClick={() => handleFinalizeClick(item)}
-                    >
-                      Finalizar
-                    </button>
-                  )}
+                  {item.status !== "Finalizado" &&
+                    item.status !== "Divergência" && (
+                      <button
+                        className={styles.btnFinish}
+                        onClick={() => handleFinalizeClick(item)}
+                      >
+                        Finalizar
+                      </button>
+                    )}
                 </td>
               </tr>
             ))}

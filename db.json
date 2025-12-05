@@ -1,31 +1,55 @@
 {
   "inbound": [
     {
-      "id": "0815",
+      "id": "6cf6",
       "codigo": "CX-0004",
       "descricao": "Camiseta Adidas Preta",
-      "transportadora": "Correios",
+      "transportadora": "Jadlog",
       "nf": "88912",
       "quantidade": "1",
       "responsavel": "João",
-      "status": "Em conferência",
-      "data": "2025-12-04"
+      "status": "Divergência",
+      "data": "2025-12-05"
+    },
+    {
+      "id": "6da9",
+      "codigo": "CX-0002",
+      "descricao": "Camiseta Adidas Preta",
+      "transportadora": "Braspress",
+      "nf": "NF-22000",
+      "quantidade": "2",
+      "responsavel": "Pedro",
+      "status": "Finalizado",
+      "data": "2025-12-05"
     }
   ],
   "inventario": [
     {
-      "id": "0815",
-      "codigo": "CX-0004",
+      "id": "6da9",
+      "codigo": "CX-0002",
       "descricao": "Camiseta Adidas Preta",
-      "transportadora": "Correios",
-      "nf": "88912",
-      "quantidade": "1",
-      "responsavel": "João",
+      "transportadora": "Braspress",
+      "nf": "NF-22000",
+      "quantidade": "2",
+      "responsavel": "Pedro",
       "status": "Finalizado",
-      "data": "2025-12-04",
+      "data": "2025-12-05",
       "origem": "Inbound",
-      "dataEntrada": "2025-12-04"
+      "dataEntrada": "2025-12-05"
     }
   ],
-  "expedicao": []
+  "expedicao": [
+    {
+      "id": "6da9",
+      "codigo": "CX-0002",
+      "descricao": "Camiseta Adidas Preta",
+      "quantidade": "2",
+      "responsavel": "Pedro",
+      "status": "Finalizado",
+      "data_solicitacao": "2025-12-05",
+      "origem": "Inventário",
+      "usuario": "João",
+      "dataFinalizacao": "2025-12-05 17:35:41"
+    }
+  ]
 }

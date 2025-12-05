@@ -13,7 +13,6 @@ export default function Expedicao() {
   useEffect(() => {
     carregar();
 
-    // Atualização automática da tela a cada 3s
     const interval = setInterval(() => carregar(), 3000);
     return () => clearInterval(interval);
   }, []);
@@ -52,19 +51,19 @@ export default function Expedicao() {
     const dataHoraAtual = new Date()
       .toISOString()
       .replace("T", " ")
-      .slice(0, 19); // yyyy-mm-dd HH:MM:SS
+      .slice(0, 19);
 
     try {
       await axios.put(`${API}/${itemSelecionado.id}`, {
         ...itemSelecionado,
         status: "Finalizado",
-        dataFinalizacao: dataHoraAtual, // 🔥 salva data e hora
+        dataFinalizacao: dataHoraAtual,
       });
 
       setModalOpen(false);
       setItemSelecionado(null);
 
-      carregar(); // Atualiza imediatamente
+      carregar();
     } catch (err) {
       console.error(err);
       alert("Erro ao finalizar item!");

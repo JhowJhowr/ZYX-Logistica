@@ -2,7 +2,7 @@
   width: min(1100px, 95%);
   margin: 20px auto;
 
-  min-height: 100vh; // 🔥 permite centralizar verticalmente
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
@@ -42,13 +42,12 @@ h1 {
   }
 }
 
-/* ⭐ Wrapper para quando não tem registros */
 .semRegistrosWrapper {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; // 🔥 CENTRALIZA VERTICAL
+  justify-content: center;
   opacity: 0.9;
   text-align: center;
   margin-top: 30px;
@@ -99,7 +98,6 @@ h1 {
     font-size: 14px;
   }
 
-  /* 🔥 Botão REMOVER */
   .btnDel {
     background: #dc3545;
     color: white;
@@ -115,7 +113,6 @@ h1 {
     }
   }
 
-  /* 🔥 Botão FINALIZAR */
   .btnFinish {
     background: #198754;
     color: white;
