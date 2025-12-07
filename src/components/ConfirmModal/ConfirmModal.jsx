@@ -9,13 +9,11 @@ export default function ConfirmModal({
 }) {
   const modalRef = useRef(null);
 
-  // Impedir scroll do fundo
   useEffect(() => {
     if (visible) document.body.style.overflow = "hidden";
     else document.body.style.overflow = "auto";
   }, [visible]);
 
-  // Fechar com Esc
   useEffect(() => {
     function handleKey(e) {
       if (e.key === "Escape") onCancel();
@@ -24,7 +22,6 @@ export default function ConfirmModal({
     return () => window.removeEventListener("keydown", handleKey);
   }, [visible, onCancel]);
 
-  // Focar botão principal
   useEffect(() => {
     if (visible && modalRef.current) {
       const btn = modalRef.current.querySelector("button");
@@ -39,7 +36,7 @@ export default function ConfirmModal({
       <div
         className={styles.modal}
         ref={modalRef}
-        onClick={(e) => e.stopPropagation()} // impede fechar ao clicar no modal
+        onClick={(e) => e.stopPropagation()}
       >
         <p>{message}</p>
 

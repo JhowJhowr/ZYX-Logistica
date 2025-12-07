@@ -99,7 +99,6 @@ export default function Inventario() {
 
       {loading && <p>Processando solicitação...</p>}
 
-      {/* TELA VAZIA */}
       {itensFiltrados.length === 0 ? (
         <div className={styles.emptyWrapper}>
           <div className={styles.emptyIcon}>

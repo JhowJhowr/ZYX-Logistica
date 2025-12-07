@@ -72,9 +72,8 @@ export default function Inbound() {
     loadInbound();
   };
 
-  // handleEdit continua normal, permite editar qualquer item não Finalizado
   const handleEdit = (item) => {
-    if (item.status === "Finalizado") return; // só impede editar itens Finalizados
+    if (item.status === "Finalizado") return;
     setEditing(item.id);
     setForm(item);
   };
@@ -284,7 +283,6 @@ export default function Inbound() {
                 </td>
 
                 <td className={styles.center}>
-                  {/* Botões só aparecem se o item não for Finalizado nem Divergência */}
                   {item.status !== "Finalizado" &&
                     item.status !== "Divergência" && (
                       <button

@@ -34,7 +34,6 @@ export default function Header() {
           gap: 16,
         }}
       >
-        {/* Logo + título */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <img
             src="/zyx.png"
@@ -54,7 +53,6 @@ export default function Header() {
           </div>
         </div>
 
-        {/* NAV */}
         <nav style={{ display: "flex", gap: 12 }}>
           <Link to="/" style={linkStyle("/")}>
             Inbound
