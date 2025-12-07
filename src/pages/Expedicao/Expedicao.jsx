@@ -47,11 +47,21 @@ export default function Expedicao() {
     setModalOpen(true);
   };
 
+  const getDataHoraLocal = () => {
+    const agora = new Date();
+    const yyyy = agora.getFullYear();
+    const mm = String(agora.getMonth() + 1).padStart(2, "0");
+    const dd = String(agora.getDate()).padStart(2, "0");
+
+    const hh = String(agora.getHours()).padStart(2, "0");
+    const min = String(agora.getMinutes()).padStart(2, "0");
+    const ss = String(agora.getSeconds()).padStart(2, "0");
+
+    return `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss}`;
+  };
+
   const finalizarItem = async () => {
-    const dataHoraAtual = new Date()
-      .toISOString()
-      .replace("T", " ")
-      .slice(0, 19);
+    const dataHoraAtual = getDataHoraLocal();
 
     try {
       await axios.put(`${API}/${itemSelecionado.id}`, {

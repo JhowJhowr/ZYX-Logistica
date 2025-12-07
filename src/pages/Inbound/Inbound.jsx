@@ -119,7 +119,6 @@ export default function Inbound() {
 
   return (
     <div className={styles.container}>
-      {/* Cabeçalho */}
       <div className={styles.header}>
         <h2>Inbound ― Recebimento de Cargas</h2>
 

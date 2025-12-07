@@ -21,6 +21,17 @@
       "responsavel": "Pedro",
       "status": "Finalizado",
       "data": "2025-12-05"
+    },
+    {
+      "id": "ffc4",
+      "codigo": "CX-0002",
+      "descricao": "Camiseta Adidas Azul",
+      "transportadora": "Correios",
+      "nf": "NF-22000",
+      "quantidade": "2",
+      "responsavel": "João",
+      "status": "Finalizado",
+      "data": "2025-12-07"
     }
   ],
   "inventario": [
@@ -36,6 +47,19 @@
       "data": "2025-12-05",
       "origem": "Inbound",
       "dataEntrada": "2025-12-05"
+    },
+    {
+      "id": "ffc4",
+      "codigo": "CX-0002",
+      "descricao": "Camiseta Adidas Azul",
+      "transportadora": "Correios",
+      "nf": "NF-22000",
+      "quantidade": "2",
+      "responsavel": "João",
+      "status": "Finalizado",
+      "data": "2025-12-07",
+      "origem": "Inbound",
+      "dataEntrada": "2025-12-07"
     }
   ],
   "expedicao": [
@@ -46,10 +70,10 @@
       "quantidade": "2",
       "responsavel": "Pedro",
       "status": "Finalizado",
-      "data_solicitacao": "2025-12-05",
+      "data_solicitacao": "2025-12-07",
       "origem": "Inventário",
       "usuario": "João",
-      "dataFinalizacao": "2025-12-05 17:35:41"
+      "dataFinalizacao": "2025-12-06 21:53:14"
     }
   ]
 }

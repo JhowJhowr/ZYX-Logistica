@@ -40,7 +40,6 @@ export default function Relatorios() {
   const exportarExcel = () => {
     const workbook = XLSX.utils.book_new();
 
-    // Inbound
     const inboundSheetData = inbound.map((i) => ({
       Código: i.codigo,
       Transportadora: i.transportadora,
@@ -53,7 +52,6 @@ export default function Relatorios() {
       "Inbound"
     );
 
-    // Inventário
     const inventarioSheetData = inventario.map((i) => ({
       Código: i.codigo,
       Descrição: i.descricao,
@@ -66,15 +64,15 @@ export default function Relatorios() {
       XLSX.utils.json_to_sheet(inventarioSheetData),
       "Inventário"
     );
-
-    // Expedição
     const expedicaoSheetData = expedicao.map((e) => ({
       Código: e.codigo,
       Destino: e.destino,
       Status: e.status,
       Usuário: e.usuario || "-",
       Data: e.data,
+      "Finalizado em": e.dataFinalizacao || "-",
     }));
+
     XLSX.utils.book_append_sheet(
       workbook,
       XLSX.utils.json_to_sheet(expedicaoSheetData),
@@ -99,7 +97,6 @@ export default function Relatorios() {
 
       {loading && <p>Carregando relatórios...</p>}
 
-      {/* Inbound */}
       <div className={styles.box}>
         <h2>📦 Inbound</h2>
         {inbound.length === 0 ? (
@@ -128,7 +125,6 @@ export default function Relatorios() {
         )}
       </div>
 
-      {/* Inventário */}
       <div className={styles.box}>
         <h2>📁 Inventário</h2>
         {inventario.length === 0 ? (
@@ -159,7 +155,6 @@ export default function Relatorios() {
         )}
       </div>
 
-      {/* Expedição */}
       <div className={styles.box}>
         <h2>🚚 Outbound / Expedição</h2>
         {expedicao.length === 0 ? (
@@ -173,8 +168,10 @@ export default function Relatorios() {
                 <th>Status</th>
                 <th>Usuário</th>
                 <th>Data</th>
+                <th>Finalizado em</th>
               </tr>
             </thead>
+
             <tbody>
               {expedicao.map((item) => (
                 <tr key={item.id}>
@@ -183,6 +180,7 @@ export default function Relatorios() {
                   <td>{item.status}</td>
                   <td>{item.usuario || "-"}</td>
                   <td>{item.data}</td>
+                  <td>{item.dataFinalizacao || "-"}</td>
                 </tr>
               ))}
             </tbody>
